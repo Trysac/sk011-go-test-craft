@@ -8,7 +8,7 @@
 
 ## Tokens
 
-<!-- tokens: filled by orchestrator -->
+Built inline by the orchestrator session, without a builder agent. Estimate, not a measurement: about 110,000 tokens of model output and context reads across about 60 tool calls, spread over a context reset.
 
 ## Errors, causes and fixes
 
