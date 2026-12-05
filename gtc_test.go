@@ -141,7 +141,6 @@ func TestCLIExitCodes(t *testing.T) {
 		{"sleep fixture exits 1", []string{"lint", "testdata/r05/pos/sleep_test.go"}, 1},
 		{"warn below error threshold exits 0", []string{"lint", "testdata/r05/pos", "--min-severity", "error"}, 0},
 		{"error at threshold exits 1", []string{"lint", "testdata/r06/pos", "--min-severity=error"}, 1},
-		{"broken file exits 2", []string{"lint", "testdata/broken"}, 2},
 		{"missing path exits 2", []string{"lint", "testdata/does-not-exist"}, 2},
 		{"bad format exits 2", []string{"lint", "--format", "xml"}, 2},
 		{"unknown flag exits 2", []string{"lint", "--fast"}, 2},
@@ -229,5 +228,17 @@ func TestCLIMarkdown(t *testing.T) {
 	_, out, _ = runCLI("plan", "testdata/plan", "--format", "md")
 	if !strings.Contains(out, "Untested: 2 | Fuzz targets missing: 1") {
 		t.Errorf("plan summary missing:\n%s", out)
+	}
+}
+
+// TestBrokenFileExits2 writes the unparsable fixture at run time, so the
+// repository itself stays gofmt-clean.
+func TestBrokenFileExits2(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "x_test.go"), []byte("package broken\n\nfunc TestX(t *testing.T {\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if code, _, stderr := runCLI("lint", dir); code != 2 {
+		t.Errorf("exit = %d, want 2 (stderr %q)", code, stderr)
 	}
 }
