@@ -1,0 +1,1 @@
+{"lang": "go", "package": "github.com/Trysac/sk011-go-test-craft", "commands": {"install": [["go", "mod", "download"]], "check": [["go", "run", "./scripts/check"]]}}
