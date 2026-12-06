@@ -1,6 +1,8 @@
 ---
 name: go-test-craft
 description: "Generate and review idiomatic Go tests: table-driven subtests, t.Helper, t.Parallel, fuzz targets and -race checks. Use when writing, reviewing or fixing *_test.go files, or when Go tests are flaky."
+metadata:
+  version: "1.0.0"
 ---
 
 # Go Test Craft
@@ -13,6 +15,14 @@ Write Go tests that name every case, fail with a useful message, fuzz the parser
 - "Fuzz this parser."
 - "Run the tests with -race" or "this test is flaky".
 - Reviewing a change that touches `*_test.go`.
+
+## When NOT to use
+
+- Judging whether generated tests actually assert anything: use ai-test-reviewer.
+- Pinning legacy behaviour before a refactor: use characterization-tests (Java) or record golden files by hand; this skill writes tests for intended behaviour.
+- Mutation testing or property-based testing beyond Go fuzz targets: use property-mutation-testing.
+- Measuring coverage, generating mocks or running the suite automatically: the skill never does these; run `go test -cover -race ./...` yourself.
+- Code that is not `gofmt` formatted: the line-based scan expects gofmt output, so format first.
 
 ## Flow
 
